@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brand Onboarding Workspace</title>
+    <meta
+      name="description"
+      content="A centralized dashboard for brand onboarding trackers, SOPs, forms, and launch tools."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Operations dashboard</p>
+          <h1>Brand Onboarding Workspace</h1>
+          <p class="hero-description">
+            Keep every onboarding tracker, SOP, approval form, and launch tool
+            in one place. Search the library, follow the suggested workflow,
+            and save personal checklist progress directly in the browser.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#resource-library"
+              >Browse resources</a
+            >
+            <a class="button button-secondary" href="#workflow"
+              >Review workflow</a
+            >
+            <button
+              class="button button-ghost"
+              id="reset-state-button"
+              type="button"
+            >
+              Reset saved state
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-stats" aria-label="Workspace statistics">
+          <article class="stat-card">
+            <span class="stat-value" id="total-resources">0</span>
+            <span class="stat-label">Resources</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-value" id="total-categories">0</span>
+            <span class="stat-label">Categories</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-value" id="total-steps">0</span>
+            <span class="stat-label">Workflow steps</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-value" id="saved-total">0</span>
+            <span class="stat-label">Saved resources</span>
+          </article>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="content-column">
+          <section class="panel quick-launch">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">Quick launch</p>
+                <h2>Most-used onboarding links</h2>
+              </div>
+              <p class="section-copy">
+                Start from the resources that are most commonly used during new
+                brand setup.
+              </p>
+            </div>
+            <div class="quick-launch-grid" id="quick-launch-grid"></div>
+          </section>
+
+          <section class="panel workflow-panel" id="workflow">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">Suggested path</p>
+                <h2>Guided onboarding workflow</h2>
+              </div>
+              <p class="section-copy">
+                Use these stages to move from intake through activation while
+                keeping the right trackers and SOPs close at hand.
+              </p>
+            </div>
+            <div class="workflow-grid" id="workflow-grid"></div>
+          </section>
+
+          <section class="panel resource-panel" id="resource-library">
+            <div class="section-heading section-heading-stack">
+              <div>
+                <p class="section-kicker">Resource library</p>
+                <h2>Search every onboarding source</h2>
+              </div>
+              <p class="section-copy" id="results-summary">
+                Loading resources...
+              </p>
+            </div>
+
+            <div class="toolbar" aria-label="Resource filters">
+              <label class="field-group field-group-search">
+                <span>Search</span>
+                <input
+                  id="search-input"
+                  type="search"
+                  placeholder="Search by title, tag, or description"
+                />
+              </label>
+
+              <label class="field-group">
+                <span>Category</span>
+                <select id="category-filter"></select>
+              </label>
+
+              <label class="field-group">
+                <span>Type</span>
+                <select id="type-filter"></select>
+              </label>
+
+              <label class="toggle-field" for="favorites-only">
+                <span>Saved only</span>
+                <input id="favorites-only" type="checkbox" />
+              </label>
+            </div>
+
+            <div class="active-filters" id="active-filters"></div>
+            <div class="resource-grid" id="resource-grid"></div>
+
+            <noscript>
+              JavaScript is required to render the onboarding dashboard.
+            </noscript>
+          </section>
+        </section>
+
+        <aside class="sidebar-column">
+          <section class="panel checklist-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">Personal tracker</p>
+                <h2>My onboarding checklist</h2>
+              </div>
+              <span class="progress-pill" id="checklist-progress">0 / 0</span>
+            </div>
+            <div class="checklist-items" id="checklist-items"></div>
+          </section>
+
+          <section class="panel notes-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">Personal tracker</p>
+                <h2>Quick notes</h2>
+              </div>
+              <button
+                class="button button-ghost button-small"
+                id="clear-notes-button"
+                type="button"
+              >
+                Clear notes
+              </button>
+            </div>
+            <label class="sr-only" for="notes-input">Quick notes</label>
+            <textarea
+              id="notes-input"
+              placeholder="Capture blockers, missing documents, or follow-up items for the current brand."
+            ></textarea>
+            <p class="note-copy">
+              Notes, checklist progress, and saved resources stay in this
+              browser until you reset them.
+            </p>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
