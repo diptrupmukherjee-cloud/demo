@@ -1,0 +1,138 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f7f8fb;
+  color: #1f2937;
+}
+
+.page-header {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 2rem 1.25rem;
+}
+
+.page-header h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.85rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: #cbd5e1;
+  max-width: 52rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.controls {
+  margin-bottom: 0.75rem;
+}
+
+.controls label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.controls input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.4rem;
+  font-size: 1rem;
+}
+
+.summary {
+  margin-bottom: 1rem;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.9rem;
+}
+
+.resource-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.65rem;
+  background: #ffffff;
+  padding: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 205px;
+}
+
+.resource-title {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.resource-category {
+  margin: 0 0 0.55rem;
+  color: #0369a1;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.resource-description {
+  margin: 0 0 0.9rem;
+  color: #334155;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  flex-grow: 1;
+}
+
+.resource-link-row {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.resource-link {
+  text-decoration: none;
+  color: #ffffff;
+  background: #2563eb;
+  border-radius: 0.45rem;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.87rem;
+}
+
+.resource-link:hover,
+.resource-link:focus {
+  background: #1d4ed8;
+}
+
+.resource-link.is-disabled {
+  background: #94a3b8;
+  color: #f8fafc;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.resource-note {
+  color: #64748b;
+  font-size: 0.78rem;
+}
+
+.empty-state {
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 0.6rem;
+  padding: 1rem;
+  color: #475569;
+}

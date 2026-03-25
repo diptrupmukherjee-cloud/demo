@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Brand Onboarding Application</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>New Brand Onboarding Application</h1>
+      <p class="subtitle">
+        Centralized resources for onboarding workflows, SOPs, trackers, and tools.
+      </p>
+    </header>
+
+    <main class="container">
+      <section class="controls" aria-label="Search resources">
+        <label for="resource-search">Search resources</label>
+        <input
+          id="resource-search"
+          type="search"
+          placeholder="Search by title, category, or keyword..."
+        />
+      </section>
+
+      <section class="summary" aria-live="polite">
+        <span id="results-count">0 resources</span>
+      </section>
+
+      <section id="resource-grid" class="resource-grid" aria-label="Resource links"></section>
+    </main>
+
+    <template id="resource-card-template">
+      <article class="resource-card">
+        <h2 class="resource-title"></h2>
+        <p class="resource-category"></p>
+        <p class="resource-description"></p>
+        <p class="resource-link-row">
+          <a class="resource-link" target="_blank" rel="noopener noreferrer">Open resource</a>
+          <span class="resource-note" hidden></span>
+        </p>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
